@@ -1,0 +1,387 @@
+/* Updated Root variables for uniform color theming */
+:root {
+    --background: #f8f9fa; /* Light, neutral background color */
+    --text: #333333; /* Darker text for better readability */
+    --transition: #e9ecef; /* Subtle transition background */
+    --active: #28a745; /* Highlight color for active states */
+    --headfoot: #ffffff; /* Clean white for headers and footers */
+    --accent: #17a2b8; /* Accent color for interactive elements */
+    --heading: #212529; /* Consistent dark shade for headings */
+    --card-bg: #ffffff; /* White background for cards */
+    --text-secondary: #6c757d; /* Secondary text color */
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* General reset for consistent box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    text-align: center;
+    font-size: 18px; /* Default font size for body */
+}
+
+/* Heading styles */
+h1 {
+    font-size: 36px;
+    color: var(--heading);
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 24px;
+    color: var(--heading);
+}
+
+h4 {
+    font-size: 18px;
+    color: var(--heading);
+}
+
+/* Header styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: var(--headfoot);
+}
+
+/* Logo in header */
+header .logo img {
+    width: 150px;
+}
+
+/* Navigation menu styles */
+nav ul {
+    display: flex;
+    justify-content: space-evenly;
+    list-style: none;
+}
+
+/* Navigation menu items */
+nav ul li {
+    margin: 0 9px;
+}
+
+nav ul li a {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--heading);
+    text-decoration: none;
+    padding: 10px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent); /* Change to accent color on hover */
+}
+
+/* Mobile menu icon */
+.menu-icon {
+    display: none;
+    font-size: 28px; /* Smaller size for responsive mode */
+    cursor: pointer;
+    color: var(--headfoot);
+}
+
+/* Welcome message styles */
+.welcome-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--background);
+    font-size: 2.5rem; /* Reduced size for scalability */
+    animation: textGlow 3s infinite ease-in-out;
+    text-shadow: 0 0 10px var(--active), 0 0 20px var(--accent);
+    
+}
+
+/* Banner slider styles */
+#banner {
+    position: relative;
+    height: 750px;
+    /* background: linear-gradient(to bottom, var(--active), var(--transition)); */
+    overflow: hidden;
+}
+
+.slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+#features, #measurement, #reviews, #faq, #contact {
+    padding: 40px 20px;
+    max-width: 90%;
+    margin: 20px auto;
+    opacity: 0; /* Initially hidden */
+    transform: translateY(20px); /* Initially shifted */
+    transition: opacity 1s ease-out, transform 1s ease-out; /* Smooth transition */
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Card container */
+.card-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+/* Individual card styles */
+.card {
+    width: calc(33.33% - 40px);
+    max-width: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 6px #00000033;
+    margin-bottom: 20px;
+    background-color: var(--card-bg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Image wrapper to ensure full coverage */
+.image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Text content styling */
+.card-content {
+    padding: 15px;
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+    color: var(--heading);
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 8px #00000055;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* User name */
+.card h4 {
+    font-size: 1rem;
+    color: var(--heading);
+    margin-top: 10px;
+}
+
+/* FAQ container */
+.faq-container {
+    margin-top: 20px;
+}
+
+/* Individual FAQ item */
+.faq-item {
+    background-color: var(--transition);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.faq-item:hover {
+    background-color: var(--accent);
+    transform: scale(1.02);
+}
+
+.faq-item h4 {
+    margin-bottom: 0;
+}
+
+/* FAQ content styles */
+.faq-item p {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+/* Active FAQ item */
+.faq-item.active p {
+    max-height: 200px; /* Adjust this for more or less content visibility */
+    opacity: 1;
+}
+
+
+/* Form styling */
+form {
+    padding: 20px;
+    background-color: var(--transition);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px #00000033;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: start;
+}
+form input, form textarea {
+    font-size: 16px;
+    width: 100%;
+    padding: 10px;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+form textarea{
+    resize: vertical;
+}
+form button {
+    font-size: 16px;
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--accent);
+    color: #000000;
+}
+
+/* Footer styles */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--accent);
+    margin-top: 20px;
+}
+
+footer p {
+    color: var(--heading);
+}
+
+/* Responsive styles for smaller screens */
+@media only screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    h4 {
+        font-size: 16px;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .menu-icon.active + nav ul {
+        display: block;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: #333;
+        width: 200px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .card {
+        width: calc(100% - 40px);
+    }
+
+    .welcome-message {
+        font-size: 2rem;
+    }
+
+    #features, #measurement, #reviews, #faq, #contact {
+        padding: 30px 15px;
+    }
+}
